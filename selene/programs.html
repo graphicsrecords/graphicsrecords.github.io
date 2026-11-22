@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space programs · SELENE</title>
+<meta name="description" content="Major space programs and companies heading to the Moon, each with a live countdown to its next milestones.">
+<style>
+:root{
+  --bg:#03060c;--ink:#dbe7f3;--mute:#7f93a8;--gold:#4fd1ff;--gold2:#a8ecff;
+  --silver:#e4ecf4;--copper:#ffb454;--blue:#7ef0b0;
+  --line:rgba(79,209,255,.28);--line2:rgba(79,209,255,.14);
+  --serif:'Space Grotesk',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 700px at 70% -10%,#07182a 0,#03060c 62%);color:var(--ink);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:var(--gold2)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(3,6,12,.72);border-bottom:1px solid var(--line2)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--serif);font-weight:600;letter-spacing:.42em;color:var(--gold2);text-decoration:none;font-size:1.25rem;display:flex;align-items:center;gap:12px}
+.brand svg{width:22px;height:22px}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--mute);text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold2)}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold2);background:transparent;padding:12px 26px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:.25s;border-radius:2px}
+.btn:hover{background:var(--gold);color:#03121c}
+.btn.solid{background:linear-gradient(180deg,#7fe0ff,#1f9fd0);color:#03121c;border-color:#7fe0ff}
+.btn.solid:hover{filter:brightness(1.1)}
+@media(max-width:760px){nav a.hide-s{display:none}nav{gap:14px}.brand{letter-spacing:.3em;font-size:1.1rem}}
+
+/* hero */
+.hero{padding:74px 0 40px;text-align:center;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,6,12,.5) 0,rgba(3,6,12,.15) 40%,#03060c 96%),url("https://images-assets.nasa.gov/image/art002e009571/art002e009571~large.jpg") center 35%/cover no-repeat;opacity:.5}
+.eyebrow{font-size:.74rem;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(2.5rem,7.6vw,5.2rem);line-height:1.04;margin:18px 0 20px;background:linear-gradient(180deg,#ffffff 0,#bfe9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;font-weight:500;background:linear-gradient(90deg,#4fd1ff,#7ef0b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto;color:#b6c7d8;font-size:1.06rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.fact{border:1px solid var(--line);padding:9px 16px;font:400 .74rem var(--mono);letter-spacing:.04em;color:var(--mute);border-radius:0;background:rgba(79,209,255,.05);position:relative}
+.fact::before{content:"";position:absolute;left:-1px;top:-1px;width:8px;height:8px;border-top:2px solid var(--gold2);border-left:2px solid var(--gold2)}
+.fact b{color:var(--gold2);font-weight:500}
+
+/* sections */
+section{padding:56px 0}
+.sec-h{max-width:660px;margin-bottom:30px}
+.sec-h .eyebrow{display:block;margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.1;color:#eaf7ff}
+.sec-h p{color:var(--mute);margin-top:12px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0}
+
+/* atlas */
+.atlas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:start}
+@media(max-width:900px){.atlas{grid-template-columns:1fr}}
+.mapbox{position:relative;border:1px solid var(--line2);background:radial-gradient(circle at 50% 50%,rgba(79,209,255,.06),transparent 65%);border-radius:4px;padding:6px}
+.globe{position:relative;width:100%;aspect-ratio:1/1;background:radial-gradient(circle at 50% 50%,transparent 38.5%,rgba(79,209,255,.17) 41%,rgba(79,209,255,.05) 46%,transparent 53%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(40.5% at 50% 50%);pointer-events:none}
+#moon{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#moon:active{cursor:grabbing}
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px 2px;font:400 .7rem var(--mono);color:var(--mute)}
+.layers label,.time{display:flex;align-items:center;gap:8px;cursor:pointer}
+.layers input{accent-color:var(--gold)}
+.time input{accent-color:var(--gold);width:120px}
+.time span{min-width:4ch;color:var(--gold2)}
+.mk{cursor:pointer;opacity:var(--vis,1)}
+.mk .lab{display:none;pointer-events:none;font:500 calc(14px*var(--z,1)) var(--mono);fill:#ecf8ff;paint-order:stroke;stroke:#050505;stroke-width:calc(4px*var(--z,1));stroke-linejoin:round}
+.mk:hover .lab,.mk.on .lab,.far .mk .lab{display:block}
+.mk.up .ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite}
+.mk.on rect{fill:#ffcf7a}
+.st{opacity:var(--vis,1)}
+.st.dim,.mk.dim{opacity:calc(var(--vis,1)*.14);pointer-events:none}
+.ml{font:400 10px var(--mono);fill:#a8ecff;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;paint-order:stroke;stroke:#03060c;stroke-width:3px}
+.slab{font:500 10px var(--mono);fill:#fff6c8;letter-spacing:.14em;pointer-events:none}
+.orn{pointer-events:none}
+.route{fill:none;stroke:#4fd1ff;stroke-opacity:.6;stroke-width:1.3;stroke-dasharray:5 6;pointer-events:none;animation:dash 2.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.route{animation:none}}
+.elab{font:400 10px var(--mono);fill:#a8ecff;letter-spacing:.12em;pointer-events:none}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapctl button{width:38px;height:38px;border:1px solid var(--line);background:rgba(3,6,12,.8);color:var(--gold2);font-size:1.15rem;border-radius:0}
+.mapctl button:hover,.mapctl button.on{background:var(--gold);color:#03121c}
+.mapfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:8px 10px 4px;font:400 .7rem var(--mono);color:var(--mute)}
+#coord{color:var(--gold2);min-width:19ch}
+.mapfoot label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.mapfoot input{accent-color:var(--gold)}
+.st{cursor:pointer}
+.st .core{transition:r .2s}
+.st .ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite}
+.st .lab{display:none;pointer-events:none;font:500 calc(15px*var(--z,1)) var(--mono);fill:#ecf8ff;paint-order:stroke;stroke:#050505;stroke-width:calc(4px*var(--z,1));stroke-linejoin:round}
+.st:hover .lab,.st.on .lab,.st.match .lab,.far .st:not(.free):not(.dim) .lab{display:block}
+.st:hover .core,.st.on .core{r:9}
+.st.on .ring{animation-duration:1.8s;stroke-width:2.4}
+.st.dim{opacity:.14;pointer-events:none}
+.st.free .core{fill:none;stroke-dasharray:2 2}
+@media(min-width:901px){.mapbox{position:sticky;top:78px}}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.st .ring{animation:none;opacity:.5}html{scroll-behavior:auto}}
+
+.side{display:flex;flex-direction:column;gap:18px}
+.search{display:flex;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.02)}
+.search input{flex:1;background:transparent;border:0;color:var(--ink);padding:14px 16px;font:inherit;min-width:0}
+.search input::placeholder{color:#5b6f82}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(79,209,255,.03);padding:8px 14px;font:400 .72rem var(--mono);letter-spacing:.04em;border-radius:0;color:var(--mute);display:flex;align-items:center;gap:8px;transition:.2s}
+.chip i{width:9px;height:9px;border-radius:0;display:block}
+.chip.on,.chip:hover{color:#03121c;background:var(--gold2);border-color:var(--gold2)}
+.chip.on i,.chip:hover i{box-shadow:0 0 0 2px #03121c}
+.ficha{border:1px solid var(--line);background:linear-gradient(180deg,rgba(79,209,255,.07),rgba(79,209,255,.015));padding:24px;border-radius:3px;min-height:200px;scroll-margin-top:84px}
+.ficha .tag{display:inline-flex;align-items:center;gap:8px;font:400 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ficha .tag i{width:8px;height:8px;border-radius:0}
+.ficha h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;font-size:2rem;line-height:1.1;margin:8px 0 2px;color:#eaf7ff}
+.ficha .country{color:var(--mute);font-size:.88rem;margin-bottom:12px}
+.ficha p{color:#c9d8e6}
+.ficha .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.badge{font:400 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;color:var(--gold);border-radius:0}
+.empty{color:var(--mute);font:400 .86rem var(--mono);padding:18px 0}
+.empty::before{content:"> ";color:var(--gold)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.card{text-align:left;border:1px solid var(--line2);background:rgba(255,255,255,.015);padding:12px 14px;border-radius:2px;transition:.2s}
+.card:hover,.card.on{border-color:var(--gold);background:rgba(79,209,255,.08)}
+.card b{display:block;font-weight:500;color:var(--ink);font-size:.95rem}
+.card small{color:var(--mute);font-size:.74rem}
+.count{color:var(--mute);font-size:.8rem}
+
+/* esquinas HUD */
+.ficha,form,.gal figure{position:relative}
+.mapbox::before,.ficha::before,form::before,.gal figure::before,.mapbox::after,.ficha::after,form::after,.gal figure::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--gold2);pointer-events:none;z-index:3}
+.mapbox::before,.ficha::before,form::before,.gal figure::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.mapbox::after,.ficha::after,form::after,.gal figure::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.mapbox,.ficha,form,.gal figure,.card{border-radius:0 !important}
+/* galería */
+.colg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.colg figure{border:1px solid var(--line2);background:rgba(255,255,255,.015);cursor:pointer;overflow:hidden}
+.colg img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.colg figure:hover img{transform:scale(1.03)}
+.colg figcaption{padding:10px 12px 14px;font-size:.86rem;color:var(--mute)}
+.colg figcaption b{display:block;color:#eaf7ff;font-size:1rem;line-height:1.25}
+.colg figcaption small{display:block;font:400 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:5px}
+.colnote{margin-top:22px;border:1px solid var(--line2);padding:14px 16px;font-size:.86rem;color:var(--mute)}
+#colbox{background:#02060c;border:1px solid var(--line2);padding:0;width:min(94vw,560px);max-height:94vh;margin:auto}
+#colbox img{display:block;width:100%;height:auto;max-height:92vh;object-fit:contain}
+#colbox::backdrop{background:rgba(0,0,0,.88)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.gal{grid-template-columns:1fr}}
+.gal figure{border:1px solid var(--line2);background:rgba(255,255,255,.015);overflow:hidden;border-radius:3px}
+.gal .ph{aspect-ratio:4/3;overflow:hidden;background:#060d15}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{padding:14px 16px 16px}
+.gal figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:#eaf7ff;line-height:1.2}
+.gal figcaption span{display:block;color:var(--mute);font-size:.88rem;margin-top:4px}
+.gal figcaption small{display:block;color:#5f7488;font:400 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* calendar */
+.tl{position:relative;margin-left:8px;border-left:1px solid var(--line)}
+.ev{position:relative;padding:0 0 30px 30px}
+.ev::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:0;transform:rotate(45deg);background:#03060c;border:1px solid var(--gold)}
+.ev.done::before{background:var(--gold)}
+.ev .when{font:400 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ev h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;font-size:1.5rem;line-height:1.15;color:#eaf7ff;margin:4px 0 2px}
+.ev .who{color:var(--gold2);font-size:.86rem}
+.ev p{color:var(--mute);max-width:640px;margin-top:6px;font-size:.95rem}
+.note{color:#5f7488;font-size:.8rem;margin-top:6px;max-width:700px}
+
+/* form */
+.formbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+@media(max-width:900px){.formbox{grid-template-columns:1fr}}
+.perks{list-style:none;margin-top:22px;display:grid;gap:14px}
+.perks li{padding-left:28px;position:relative;color:#c3d3e2}
+.perks li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:1px;background:var(--gold)}
+form{border:1px solid var(--line);background:rgba(255,255,255,.018);padding:26px;border-radius:3px;display:grid;gap:16px}
+label.f{display:grid;gap:6px;font:400 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select,.f textarea{background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--ink);padding:12px 14px;font:300 1rem var(--sans);letter-spacing:0;text-transform:none;border-radius:2px;width:100%}
+.f select option{background:#111}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold2)}
+.f textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:#c1d1e0;line-height:1.5}
+.chk input{margin-top:4px;accent-color:var(--gold);flex:none;width:17px;height:17px}
+.chk button{background:none;border:0;color:var(--gold2);text-decoration:underline;padding:0;font-size:inherit}
+.hint{font-size:.74rem;color:#5f7488;text-align:right;letter-spacing:0;text-transform:none}
+#msg{font-size:.9rem;color:var(--gold2);min-height:1.4em}
+
+/* footer & dialog */
+footer{border-top:1px solid var(--line2);padding:40px 0 60px;color:var(--mute);font-size:.8rem}
+footer p{max-width:760px;margin-bottom:12px}
+.credit{font:400 .8rem var(--mono);color:var(--gold2);letter-spacing:.08em;text-transform:uppercase}
+dialog{background:#07111b;color:var(--ink);border:1px solid var(--gold);max-width:640px;width:calc(100% - 32px);max-height:86vh;padding:0;border-radius:3px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+.dlg{padding:28px;overflow:auto;max-height:86vh}
+.dlg h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:#eaf7ff;margin-bottom:10px}
+.dlg h4{font:500 .72rem var(--mono);color:var(--gold2);margin:16px 0 4px;letter-spacing:.16em;text-transform:uppercase}
+.dlg p,.dlg li{color:#c1d1e0;font-size:.92rem}
+.dlg ul{padding-left:18px}
+.dlg .btn{margin-top:20px}
+.menubtn{display:none;background:none;border:1px solid var(--line2);color:var(--gold2);width:44px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+.menubtn svg{width:22px;height:22px}
+@media(max-width:760px){
+.menubtn{display:flex}
+.clock{display:none}
+header nav{position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#03060c;border-bottom:1px solid var(--line2);display:none;padding:4px 0}
+header.open nav{display:flex}
+header nav a,header nav a.hide-s{display:block;padding:16px 24px;border-bottom:1px solid var(--line2);font-size:.85rem}
+header nav a.lang{border:0;border-bottom:1px solid var(--line2);padding:16px 24px;font-size:.85rem}
+.brand{letter-spacing:.3em;font-size:1.1rem}
+}
+.lang{border:1px solid var(--line2);padding:3px 9px;font:500 .72rem var(--mono);letter-spacing:.14em;color:var(--gold2)}
+.laywrap{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:34px;align-items:start}
+@media(max-width:860px){.laywrap{grid-template-columns:1fr}}
+.lay{margin:0;border:1px solid var(--line2);background:rgba(255,255,255,.015);cursor:pointer;overflow:hidden}
+.lay img{display:block;width:100%;height:auto}
+.lay figcaption{padding:10px 14px 14px;font-size:.84rem;color:var(--mute)}
+.nasa h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:#eaf7ff;margin-bottom:12px}
+.nasa p{color:#c1d1e0;margin-bottom:12px;font-size:.98rem}
+.nasa .src{border-top:1px solid var(--line2);padding-top:12px;margin-top:18px;font-size:.8rem;color:var(--mute)}
+.nasa .src a{color:var(--gold2)}
+</style>
+<style>@media(max-width:760px){header nav{position:static;display:flex;flex-direction:row;background:none;border:0;padding:0;gap:12px;align-items:center}header nav a,header nav a.hide-s{padding:0;border:0;font-size:.7rem;letter-spacing:.1em}header nav a.lang{padding:3px 9px;border:1px solid var(--line2)}.menubtn{display:none}.brand{letter-spacing:.2em;font-size:1rem}}.langs{display:flex;gap:6px;align-items:center}
+.lang.cur{background:rgba(168,236,255,.14);color:#eaf7ff;border-color:var(--gold2)}
+@media(max-width:760px){header nav .langs{padding:14px 24px;border-bottom:1px solid var(--line2)}header nav .langs .lang{padding:7px 16px;border:1px solid var(--line2);font-size:.8rem}header nav .langs .lang.cur{border-color:var(--gold2)}}
+</style><style>@media(max-width:760px){header nav{gap:8px}header nav a{white-space:nowrap;font-size:.64rem;letter-spacing:.06em}header .brand{letter-spacing:.14em;font-size:.95rem;gap:8px}header nav .langs{padding:0;border:0}header nav .langs .lang{padding:3px 9px;border:1px solid var(--line2);font-size:.7rem}header nav .langs .lang.cur{border-color:var(--gold2)}}</style>
+<style>
+.pg-h{padding-top:56px}
+.pg-h h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3rem);color:#eaf7ff;margin:.2em 0 .3em}
+.clk2{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.clk2 div{border:1px solid var(--line2);padding:8px 14px;font:500 .78rem var(--mono);letter-spacing:.08em;color:#c9d8e6}
+.clk2 b{display:block;color:var(--gold2);font-size:.62rem;letter-spacing:.2em;font-weight:500;margin-bottom:2px}
+.pnote{color:var(--mute);font-size:.84rem;max-width:70ch;margin:10px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.chips button{background:none;border:1px solid var(--line2);color:var(--mute);padding:9px 16px;font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chips button{border-color:var(--c,var(--line2));color:var(--c,var(--mute))}
+.chips button.on{color:#06101a;background:var(--c,#a8ecff);border-color:var(--c,#a8ecff);font-weight:700}
+.menubtn{display:none;background:none;border:1px solid var(--line2);color:var(--gold2);width:44px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+.menubtn svg{width:22px;height:22px}
+@media(max-width:760px){
+.menubtn{display:flex}
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#03060c}header nav{position:fixed;top:62px;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;background:#03060c;display:none;padding:0;white-space:normal}
+header.open nav{display:flex}
+header nav>a{display:block;padding:18px 24px;font-size:1rem;color:#eaf7ff;border-bottom:1px solid var(--line2);font-size:.85rem}
+header nav .langs{padding:14px 24px;border-bottom:1px solid var(--line2)}
+header nav .langs .lang{padding:7px 16px;border:1px solid var(--line2);font-size:.8rem}
+header nav .langs .lang.cur{border-color:var(--gold2)}
+.chips{display:grid;grid-template-columns:1fr 1fr}.chips button{padding:12px 8px;font-size:.66rem;letter-spacing:.08em}.chips button:first-child{grid-column:1/-1}
+}
+.lead2{color:var(--mute);max-width:62ch;margin:0}
+.dn summary{cursor:pointer;color:var(--gold2)}
+.cat{--c:#a8ecff;margin-top:54px}
+@media(max-width:760px){
+.pg-h{padding-top:22px}
+.pg-h h1{font-size:1.9rem;margin:.1em 0 .2em}
+.pg-h .eyebrow{font-size:.62rem}
+.lead2{font-size:.9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{margin:14px 0 6px;gap:6px}
+.clk2{gap:6px;margin:10px 0 4px}.clk2 div{padding:5px 10px;font-size:.7rem}
+.cat{margin-top:28px}
+.cath h2{font-size:1.9rem}
+}
+.c-pow{--c:#ffc247}.c-age{--c:#4fd8ff}.c-gia{--c:#ff5fa8}.c-lan{--c:#6dff9c}
+.cath{border-left:6px solid var(--c);padding:6px 0 6px 18px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.cath .n{font:700 .8rem var(--mono);letter-spacing:.3em;color:var(--c)}
+.cath h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.02;color:var(--c);margin:.1em 0 .15em;text-transform:uppercase;letter-spacing:.02em}
+.cath p{color:#c1d1e0;margin:0;max-width:60ch;font-size:.98rem}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+.pc{border:1px solid var(--line2);border-top:4px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),rgba(255,255,255,.015) 140px);padding:22px 22px 18px}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc h3{font-family:var(--serif);font-weight:500;font-weight:600;font-size:clamp(1.8rem,6vw,2.3rem);line-height:1.05;color:#fff;margin:0}
+.pc .cc{font:700 .7rem var(--mono);letter-spacing:.18em;color:#06101a;background:var(--c);border:1px solid var(--c);padding:2px 8px;white-space:nowrap}
+.pc .ct{color:var(--mute);font-size:.8rem;margin:2px 0 8px}
+.pc .fo{color:#c1d1e0;font-size:.94rem;margin:0 0 14px}
+.ms{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.ms li{padding:12px 0;border-bottom:1px solid var(--line2)}
+.ms .mt{color:#eaf7ff;font-size:.95rem}
+.ms .mw{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px;font-size:.8rem;color:var(--mute)}
+.st{font:600 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border:1px solid}
+.st.done{color:#7fe3a8;border-color:#3b7f5a}.st.sched{color:#a8ecff;border-color:#2f6f86}.st.postponed{color:#ffb86b;border-color:#8a5a23}.st.tba{color:#c9b8ff;border-color:#5b4b8a}.st.goal{color:#e9d8a6;border-color:#7a6a3a}
+.cd{font:600 .95rem var(--mono);color:var(--c);letter-spacing:.04em}
+.cd small{color:var(--mute);font-size:.66rem;letter-spacing:.14em;margin-left:2px}
+.cdl{display:block;color:var(--mute);font-size:.7rem;margin-top:3px}
+.ms li.nx{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),transparent)}
+.ms li.nx .cd{font-size:1.15rem}
+.srcs{margin-top:12px;font-size:.74rem;color:var(--mute)}
+.srcs a{color:var(--c,var(--gold2))}
+.feed{margin-top:46px}
+.feed h2{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:#eaf7ff;margin:0 0 6px}
+.fi{border:1px solid var(--line2);padding:14px 18px;margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.fi a{color:#eaf7ff;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="SELENE">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#a8ecff" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20 7 10 0 0 1 0-20z" fill="#a8ecff" stroke="none"/></svg>
+      SELENE
+    </a>
+    <nav id="mainnav"><a href="index.html#atlas">Atlas</a><a href="index.html#galeria">Gallery</a><a href="index.html#coleccion">Collection</a><a href="layers.html">Layers</a><a href="programs.html">Programs</a><a href="index.html#calendario">Calendar</a><a href="index.html">← Back to the atlas</a><span class="langs" role="group" aria-label="Language / Idioma"><span class="lang cur" aria-current="page">EN</span><a class="lang" href="programs-es.html" hreflang="es" lang="es" title="Español">ES</a></span></nav><button class="menubtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="pg-h">
+    <div class="wrap">
+      <span class="eyebrow">Global directory</span>
+      <h1>Space programs</h1>
+      <p class="lead2">The agencies and companies that are taking the Moon seriously, with their next milestones and a live countdown for each.</p>
+      <div class="chips"><button class="on" data-f="all">All</button><button class="c-pow" data-f="pow">Lunar superpowers</button><button class="c-age" data-f="age">National space agencies</button><button class="c-gia" data-f="gia">Commercial giants</button><button class="c-lan" data-f="lan">Commercial landers</button></div>
+      <div class="clk2"><div><b>UTC</b><span id="cu">--:--:--</span></div><div><b>Your time</b><span id="cl">--:--:--</span></div></div>
+      <div id="pgrid"></div>
+      <div class="feed"><h2>Detected launches (automatic)</h2><p class="pnote" style="margin-bottom:12px">Launches found automatically in the Launch Library 2 database, refreshed once a day when this site runs with its update task.</p><div id="feedlist"><p class="pnote">No automatic data yet. It appears after the first scheduled update.</p></div></div>
+      <p class="pnote" style="margin-top:28px">Most dates are plans, and plans change. Where only a window is known (for example “mid-2027”), the clock counts down to the end of that window. Launch dates are never guaranteed.</p><p class="pnote">Data reviewed on Nov 19, 2026</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="credit">Design and development: Graphics Records</p>
+    <p>SELENE is an independent project. It is not affiliated with, sponsored by or endorsed by any agency or company listed. Names and trademarks belong to their owners. Information comes from public sources cited on each card and may change without notice.</p>
+  </div>
+</footer>
+<script>
+(()=>{
+const D=[{"id": "nasa", "cat": "pow", "kind": "ag", "cc": "US", "name": "NASA", "country": "United States", "focus": "Artemis returns crews to the Moon, with commercial landers and a long-term base as the goal.", "links": [["https://aerospaceamerica.aiaa.org/perfect-bullseye-splashdown-caps-artemis-ii-lunar-mission/", "Aerospace America"], ["https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/", "NASA"]], "ms": [{"t": "Artemis II · crewed lunar flyby", "w": "Splashdown Apr 10, 2026 (Pacific time)", "end": "2026-04-11T00:07:00Z", "st": "done"}, {"t": "Artemis III · docking test in Earth orbit with commercial landers", "w": "Mid-2027", "end": "2027-06-30T23:59:59Z", "st": "sched"}, {"t": "Artemis IV · first crewed landing, lunar south pole", "w": "Early 2028", "end": "2028-03-31T23:59:59Z", "st": "sched"}, {"t": "Artemis V · second crewed landing", "w": "Possibly by late 2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}]}, {"id": "china", "cat": "pow", "kind": "ag", "cc": "CN", "name": "China (CNSA / CMSA)", "country": "China", "focus": "Chang'e robotic missions lead up to a crewed landing and a research station at the south pole.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (summary of CMSA, Xinhua, CNN)"], ["https://www.planetary.org/space-missions/change-7", "The Planetary Society"]], "ms": [{"t": "Chang'e-6 · far side sample return", "w": "Completed (2024)", "end": null, "st": "done"}, {"t": "Chang'e-7 · south pole orbiter, lander, rover and hopper", "w": "Postponed from its 2026 window; no new date announced", "end": null, "st": "postponed"}, {"t": "Chang'e-8 · resource utilization tests", "w": "Around 2029", "end": "2029-12-31T23:59:59Z", "st": "sched"}, {"t": "First crewed landing", "w": "Before 2030", "end": "2029-12-31T23:59:59Z", "st": "goal"}]}, {"id": "esa", "cat": "age", "kind": "ag", "cc": "EU", "name": "ESA", "country": "Europe", "focus": "Builds Orion's service module, plans a lunar relay network and its own cargo lander.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (ESA dates)"]], "ms": [{"t": "Moonlight · communications and navigation for the Moon", "w": "Initial services by end of 2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}, {"t": "Argonaut · European cargo lander", "w": "First mission in 2030, on Ariane 64", "end": "2030-12-31T23:59:59Z", "st": "sched"}]}, {"id": "india", "cat": "age", "kind": "ag", "cc": "IN", "name": "India (ISRO)", "country": "India", "focus": "Landed near the south pole in 2023 and is building toward sample return and crewed flight.", "links": [["https://telanganatoday.com/isro-chief-says-india-overcame-cryogenic-technology-denial-eyes-moon-landing-by-2040", "Telangana Today (PTI)"], ["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus"]], "ms": [{"t": "Chandrayaan-3 · south pole landing", "w": "Completed (Aug 2023)", "end": null, "st": "done"}, {"t": "Gaganyaan · first uncrewed flight", "w": "Date to be announced", "end": null, "st": "tba"}, {"t": "Chandrayaan-4 · sample return", "w": "By 2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}, {"t": "Chandrayaan-5 / LUPEX · polar rover with Japan", "w": "By 2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}, {"t": "Crewed landing (national goal)", "w": "By 2040", "end": "2040-12-31T23:59:59Z", "st": "goal"}]}, {"id": "japan", "cat": "age", "kind": "ag", "cc": "JP", "name": "Japan (JAXA)", "country": "Japan", "focus": "Precision landing, a polar water mission with India and a Japanese astronaut slot on an Artemis landing.", "links": [["https://spaceodysseyhub.com/articles/race-to-return-to-the-moon-2026", "Space Odyssey Hub"]], "ms": [{"t": "SLIM · precision landing", "w": "Completed (Jan 2024)", "end": null, "st": "done"}, {"t": "LUPEX (with ISRO) · polar water rover", "w": "By 2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}, {"t": "Japanese astronaut on an Artemis landing", "w": "Agreed in 2023; no date", "end": null, "st": "tba"}]}, {"id": "russia", "cat": "age", "kind": "ag", "cc": "RU", "name": "Russia (Roscosmos)", "country": "Russia", "focus": "Luna program restarting after Luna-25 failed in 2023; dates keep slipping.", "links": [["https://neimagazine.com/news/russia-resets-lunar-programme/", "NEI Magazine"], ["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (IKI RAS)"]], "ms": [{"t": "Luna-26 · polar orbiter", "w": "2028, provisional", "end": "2028-12-31T23:59:59Z", "st": "sched"}, {"t": "Luna-27A · lander", "w": "2029", "end": "2029-12-31T23:59:59Z", "st": "sched"}, {"t": "Luna-28 · sample return", "w": "2036", "end": "2036-12-31T23:59:59Z", "st": "sched"}]}, {"id": "emerging", "cat": "age", "kind": "ag", "cc": "KR·TR", "name": "Emerging programs", "country": "South Korea · Türkiye", "focus": "New national lunar programs starting with their first landers.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (KASA, TÜBİTAK)"]], "ms": [{"t": "Turkish Lunar Mission-1 (TLM-1)", "w": "First half of 2027", "end": "2027-06-30T23:59:59Z", "st": "sched"}, {"t": "South Korean lunar lander (KASA)", "w": "2032", "end": "2032-12-31T23:59:59Z", "st": "sched"}]}, {"id": "blue", "cat": "gia", "kind": "co", "cc": "US", "name": "Blue Origin", "country": "United States · commercial", "focus": "Blue Moon cargo lander first, then the crewed Mark 2 lander for NASA.", "links": [["https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/", "NASA"], ["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus"]], "ms": [{"t": "Blue Moon Mark 1 \"Endurance\" · first landing (NASA CLPS)", "w": "First part of 2027", "end": "2027-06-30T23:59:59Z", "st": "sched"}, {"t": "Mark 2 crewed lander · Artemis IV route", "w": "2028 mission target", "end": "2028-03-31T23:59:59Z", "st": "sched"}]}, {"id": "spacex", "cat": "gia", "kind": "co", "cc": "US", "name": "SpaceX", "country": "United States · commercial", "focus": "Starship human landing system, still in testing.", "links": [["https://cislunarspace.cn/en/space-news/2026/04/2026-04-29-artemis-hls-starship-blue-origin-delay/", "Cislunar Space (NASA hearing, Apr 2026)"]], "ms": [{"t": "Starship HLS · ready for a lunar mission", "w": "Not before late 2027", "end": "2027-12-31T23:59:59Z", "st": "sched"}]}, {"id": "im", "cat": "lan", "kind": "co", "cc": "US", "name": "Intuitive Machines", "country": "United States · commercial", "focus": "Nova-C landers delivering NASA and partner payloads.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (company filing, Nov 2026)"]], "ms": [{"t": "IM-3 \"Trinity\" · Nova-C lander", "w": "March to April 2027", "end": "2027-04-30T23:59:59Z", "st": "sched"}, {"t": "IM-4 · Nova-C lander", "w": "No earlier than 2027", "end": "2027-12-31T23:59:59Z", "st": "sched"}]}, {"id": "firefly", "cat": "lan", "kind": "co", "cc": "US", "name": "Firefly Aerospace", "country": "United States · commercial", "focus": "Blue Ghost landers, including a far side mission with a UAE rover.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (NASA Aerospace America, Sep 2026)"]], "ms": [{"t": "Blue Ghost Mission 2 · with the Rashid 2 rover", "w": "Later in 2027", "end": "2027-12-31T23:59:59Z", "st": "sched"}, {"t": "Blue Ghost Mission 3", "w": "2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}]}, {"id": "griffin", "cat": "lan", "kind": "co", "cc": "US", "name": "Astrobotic / Voyager", "country": "United States · commercial", "focus": "Griffin lander for large payloads.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (Voyager, Nov 12, 2026)"]], "ms": [{"t": "Griffin Mission One", "w": "January 2027 (company, Nov 12, 2026)", "end": "2027-01-31T23:59:59Z", "st": "sched"}]}, {"id": "ispace", "cat": "lan", "kind": "co", "cc": "JP", "name": "ispace", "country": "Japan · commercial", "focus": "Commercial landers and lunar data relay services.", "links": [["https://spacenexus.us/moon/missions?outcome=upcoming", "SpaceNexus (ispace, Sep 2026)"]], "ms": [{"t": "Mission 2.5 · first lunar relay", "w": "As early as 2027", "end": "2027-12-31T23:59:59Z", "st": "sched"}, {"t": "Mission 3 · ULTRA lander", "w": "2028", "end": "2028-12-31T23:59:59Z", "st": "sched"}]}],L={"lang": "en", "title": "Space programs · SELENE", "desc": "Major space programs and companies heading to the Moon, each with a live countdown to its next milestones.", "home": "index.html", "self": "programs.html", "other": "programs-es.html", "back": "← Back to the atlas", "eyebrow": "Global directory", "h1": "Space programs", "lead": "The agencies and companies that are taking the Moon seriously, with their next milestones and a live countdown for each.", "nl": "ℹ How the clocks work", "now": "Your time", "utc": "UTC", "all": "All", "cats": {"pow": ["Lunar superpowers", "The two nations racing to put people back on the Moon."], "age": ["National space agencies", "Government programs building orbiters, landers and rovers."], "gia": ["Commercial giants", "The companies building the big crewed landers."], "lan": ["Commercial landers", "Private companies delivering cargo and science to the surface."]}, "note": "Most dates are plans, and plans change. Where only a window is known (for example “mid-2027”), the clock counts down to the end of that window. Launch dates are never guaranteed.", "st": {"done": "Completed", "sched": "Scheduled", "postponed": "Postponed", "tba": "Date TBA", "goal": "Goal"}, "end": "window ends", "until": "until", "ago": "ago", "closed": "Window passed · awaiting update", "nodate": "No date yet", "since": "since", "d": "d", "h": "h", "m": "m", "s": "s", "src": "Sources", "updated": "Data reviewed on Nov 19, 2026", "feedh": "Detected launches (automatic)", "feedp": "Launches found automatically in the Launch Library 2 database, refreshed once a day when this site runs with its update task.", "feedn": "No automatic data yet. It appears after the first scheduled update.", "attrib": "Automatic data: The Space Devs, Launch Library 2.", "credit": "Design and development: Graphics Records", "foot": "SELENE is an independent project. It is not affiliated with, sponsored by or endorsed by any agency or company listed. Names and trademarks belong to their owners. Information comes from public sources cited on each card and may change without notice."},LANG=L.lang;
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const fmtUTC=iso=>new Date(iso).toLocaleDateString(LANG==='es'?'es-CO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const grid=$('#pgrid');let filt='all';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nextIdx(p){let b=-1,bt=1e20;p.ms.forEach((m,i)=>{if(m.end&&m.st!=='done'&&m.st!=='postponed'){const t=Date.parse(m.end);if(t<bt){bt=t;b=i}}});return b}
+function card(p){const nx=nextIdx(p);
+ return '<article class="pc"><div class="top"><h3>'+esc(p.name)+'</h3><span class="cc">'+esc(p.cc)+'</span></div><div class="ct">'+esc(p.country)+'</div><p class="fo">'+esc(p.focus)+'</p><ul class="ms">'+
+ p.ms.map((m,i)=>'<li'+(i===nx?' class="nx"':'')+'><div class="mt">'+esc(m.t)+'</div><div class="mw"><span class="st '+m.st+'">'+esc(L.st[m.st])+'</span><span>'+esc(m.w)+'</span></div>'+
+  '<div class="mw">'+(m.end?'<span class="cd" data-end="'+m.end+'" data-st="'+m.st+'">…</span>':'<span class="cd" style="color:var(--mute)">'+(m.st==='done'?'✓':esc(L.nodate))+'</span>')+'</div>'+(m.end&&m.st!=='done'?'<span class="cdl">'+esc(L.end)+': '+fmtUTC(m.end)+' · 23:59 UTC</span>':'')+(m.end&&m.st==='done'?'<span class="cdl">'+fmtUTC(m.end)+' UTC</span>':'')+'</li>').join('')+
+ '</ul><div class="srcs">'+esc(L.src)+': '+p.links.map(l=>'<a href="'+esc(l[0])+'" target="_blank" rel="noopener noreferrer">'+esc(l[1])+'</a>').join(' · ')+'</div></article>'}
+function render(){let n=0;grid.innerHTML=['pow','age','gia','lan'].filter(c=>filt==='all'||filt===c).map(c=>{n++;const ps=D.filter(p=>p.cat===c);
+ return '<section class="cat c-'+c+'"><div class="cath"><div class="n">'+pad(n)+' · '+ps.length+'</div><h2>'+esc(L.cats[c][0])+'</h2><p>'+esc(L.cats[c][1])+'</p></div><div class="pgrid">'+ps.map(card).join('')+'</div></section>'}).join('');tick();}
+function tick(){const now=Date.now();
+ document.querySelectorAll('.cd[data-end]').forEach(e=>{const t=Date.parse(e.dataset.end),df=t-now,st=e.dataset.st;
+  if(st==='done'){const dd=Math.floor(-df/864e5);e.innerHTML=(dd>=0?dd:0)+'<small>'+L.d+' '+L.ago+'</small>';return;}
+  if(df<=0){e.textContent=L.closed;e.style.color='var(--mute)';e.style.fontSize='.76rem';return;}
+  const d=Math.floor(df/864e5),h=Math.floor(df%864e5/36e5),m=Math.floor(df%36e5/6e4),s=Math.floor(df%6e4/1e3);
+  e.innerHTML=d+'<small>'+L.d+'</small> '+pad(h)+'<small>'+L.h+'</small> '+pad(m)+'<small>'+L.m+'</small> '+pad(s)+'<small>'+L.s+'</small>';});
+ const n=new Date();$('#cu').textContent=n.toISOString().slice(11,19);$('#cl').textContent=n.toLocaleTimeString(LANG==='es'?'es-CO':'en-GB',{hour12:false});
+ document.querySelectorAll('.fi[data-net]').forEach(e=>{const df=Date.parse(e.dataset.net)-now,c=e.querySelector('.cd');if(df<=0){c.textContent=L.closed;return;}const d=Math.floor(df/864e5),h=Math.floor(df%864e5/36e5),m=Math.floor(df%36e5/6e4),s=Math.floor(df%6e4/1e3);c.innerHTML=d+'<small>'+L.d+'</small> '+pad(h)+'<small>'+L.h+'</small> '+pad(m)+'<small>'+L.m+'</small> '+pad(s)+'<small>'+L.s+'</small>';});}
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));render();const hh=document.querySelector('header').offsetHeight;window.scrollTo({top:grid.getBoundingClientRect().top+window.scrollY-hh-8,behavior:'smooth'});});
+render();setInterval(tick,1000);
+{const h=document.querySelector('header'),b=document.querySelector('#menubtn');if(b){const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!h.classList.contains('open'));document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>set(false)));}}
+// Datos automáticos (feed.json lo escribe la tarea diaria)
+fetch('feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const box=$('#feedlist');if(!j||!j.items||!j.items.length)return;
+ box.innerHTML=j.items.slice(0,24).map(i=>'<div class="fi" data-net="'+esc(i.net)+'"><div><a href="'+esc(i.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(i.name)+'</a><div class="cdl">'+esc(i.provider||'')+' · '+esc(i.status||'')+' · NET '+esc(new Date(i.net).toISOString().replace('T',' ').slice(0,16))+' UTC</div></div><span class="cd">…</span></div>').join('')+'<div class="srcs">'+esc(L.attrib)+(j.updated?' · '+esc(j.updated.slice(0,10)):'')+'</div>';tick();}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
